@@ -427,6 +427,36 @@ p:last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) { .roster__chev { transition: none; } }
 
+/* ---------- Photos and the looping clip ---------- */
+.media { margin: 0; }
+.media img, .media video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+  background: var(--stone-mid);
+}
+.media figcaption { margin-top: .5rem; font-size: .8125rem; color: var(--ink-soft); }
+.media-grid {
+  display: grid; gap: 1rem; margin-top: 1.25rem; max-width: 56rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.media-grid--single { max-width: 34rem; grid-template-columns: 1fr; }
+.media-grid--single .media img { aspect-ratio: 3 / 2; }
+.welcome-aside { display: grid; gap: 1.5rem; align-content: start; }
+
+.loop { position: relative; }
+.loop__toggle {
+  position: absolute; right: .6rem; bottom: .6rem;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(43, 31, 23, .72); color: var(--white);
+  transition: background-color .15s ease;
+}
+.loop__toggle[hidden] { display: none; }
+.loop__toggle:hover { background: rgba(43, 31, 23, .9); }
+.loop__toggle:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+.loop__icon { width: 20px; height: 20px; fill: currentColor; }
+.loop__icon--play, .loop.is-paused .loop__icon--pause { display: none; }
+.loop.is-paused .loop__icon--play { display: block; }
+
 /* ---------- Timeline (history page) ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--stone-mid); }
 .timeline > li { position: relative; padding: 0 0 2.25rem 1.75rem; }

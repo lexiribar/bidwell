@@ -85,6 +85,11 @@ repo's Settings → Pages.
   Attribution is shown as text under the image (required by the ODbL).
 - `events.html` is hidden from navigation and the sitemap (and marked noindex) until there are
   events to list. The listing markup is kept inside a `<template>` on that page.
+- `assets/img/photo-*.webp` — congregation photos (800 and 1600 px, metadata stripped). Edited
+  full-size originals live in `Photos/edited/` in Dropbox, which is not published.
+- `assets/video/breath-of-life-loop.mp4` — 7-second silent loop of the mime ministry, cut from
+  `Photos/IMG_0480.MOV` (0:47–0:54, stabilised, crossfaded at the seam). `assets/js/media.js` plays
+  it only while on screen, offers a pause button, and keeps it still for reduced-motion users.
 - `404.html` uses root-absolute links (`/assets/...`) so it renders on any missing URL.
 
 To re-check a share preview after changing it, paste the page URL into Facebook's Sharing
